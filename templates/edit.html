@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Student</title>
+    <style>
+        body { font-family: Arial; background: #eef2ff; padding: 30px; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 25px; border-radius: 12px; }
+        input { width: 95%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { background: #2563eb; color: white; padding: 12px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        a { color: #2563eb; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Edit Student</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <label>Student Name</label>
+        <input name="name" value="{{ student.name }}" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" value="{{ student.email }}" required>
+
+        <label>Course</label>
+        <input name="course" value="{{ student.course }}" required>
+
+        <button type="submit">Update Student</button>
+    </form>
+
+    <p><a href="/">Back to Student Records</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+﻿services:
+  db:
+    image: postgres:17-alpine
+    container_name: student-db
+    environment:
+      POSTGRES_DB: students
+      POSTGRES_USER: studentuser
+      POSTGRES_PASSWORD: local_dev_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U studentuser -d students"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    container_name: student-web
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: postgresql://studentuser:local_dev_password@db:5432/students
+      SECRET_KEY: local-development-secret
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
